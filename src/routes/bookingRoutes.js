@@ -1,6 +1,8 @@
 const express = require("express");
-const { createBooking } = require("../controllers/BookingController");
+
 const router = express.Router();
+
+const { createBooking } = require("../controllers/BookingController");
 
 router.post("/create", createBooking);
 

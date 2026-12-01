@@ -1,27 +1,31 @@
-const express = require("express");
-const dotenv = require("dotenv");
-const cors = require("cors");
-const connectDB = require("./src/config/db");
+require("dotenv").config();
 
-dotenv.config();
-connectDB();
-const PORT = process.env.PORT || 8000;
+const express = require("express");
+const cors = require("cors");
 
 const app = express();
 
 app.use(express.json());
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:5174",
-      "https://khanal-barber-services.vercel.app",
-    ],
+    origin: process.env.FRONTEND_URL,
   }),
 );
 
-app.use("/api/booking", require("./src/routes/bookingRoutes"));
+const bookingRoutes = require("./src/routes/bookingRoutes");
+
+app.use("/api/booking", bookingRoutes);
+
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Analog Booking API is running",
+  });
+});
+
+const PORT = process.env.PORT || 8000;
 
 app.listen(PORT, () => {
-  console.log(`server started at ${PORT} `);
+  console.log(`Server running on port ${PORT}`);
 });
