@@ -7,17 +7,17 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://analog26.au",
-  "https://www.analog26.au",
+  "https://theanalog26.au",
+  "https://www.theanalog26.au",
 ];
 
-const corsOptions = {
-  origin: allowedOrigins,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-};
-
-app.use(cors(corsOptions));
+app.use(
+  cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 
 app.use(express.json());
 
