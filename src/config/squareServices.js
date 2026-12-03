@@ -5,6 +5,12 @@ const SQUARE_SERVICES = {
     price: 50,
     duration: 30,
   },
+  "standard-cut": {
+    variationId: "F4ONABZBUD3JVCR3XQ63FA2F",
+    version: 1796098612110,
+    price: 45,
+    duration: 30,
+  },
 
   "scissor-cut": {
     variationId: "37DVAKOPJXAMCS2FAVNRB2HV",
